@@ -37,6 +37,8 @@ export type { SmallestAISpeechProviderConfig } from "./providers/smallest-ai/ind
 export { createSmallestAI } from "./providers/smallest-ai/index.js";
 export type { SpeechifySpeechProviderConfig } from "./providers/speechify/index.js";
 export { createSpeechify } from "./providers/speechify/index.js";
+export type { TelnyxSpeechProviderConfig } from "./providers/telnyx/index.js";
+export { createTelnyx } from "./providers/telnyx/index.js";
 export type { XaiSpeechProviderConfig } from "./providers/xai/index.js";
 export { createXai } from "./providers/xai/index.js";
 export type {

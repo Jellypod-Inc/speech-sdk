@@ -15,6 +15,7 @@ import { OpenAISpeechProvider } from "../providers/openai/index.js";
 import { ResembleSpeechProvider } from "../providers/resemble/index.js";
 import { SmallestAISpeechProvider } from "../providers/smallest-ai/index.js";
 import { SpeechifySpeechProvider } from "../providers/speechify/index.js";
+import { TelnyxSpeechProvider } from "../providers/telnyx/index.js";
 import { XaiSpeechProvider } from "../providers/xai/index.js";
 
 describe("getStitchOptions per provider", () => {
@@ -214,6 +215,7 @@ describe("getStitchOptions per provider", () => {
       new MiniMaxSpeechProvider({}),
       new SmallestAISpeechProvider({}),
       new SpeechifySpeechProvider({}),
+      new TelnyxSpeechProvider({}),
     ];
     for (const p of providers) {
       expect(p.getStitchOptions?.("totally-fake-model-id")).toBeUndefined();
