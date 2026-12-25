@@ -14,6 +14,7 @@ import { createMurf } from "../../providers/murf/index.js";
 import { createOpenAI } from "../../providers/openai/index.js";
 import { createResemble } from "../../providers/resemble/index.js";
 import { createSmallestAI } from "../../providers/smallest-ai/index.js";
+import { createTelnyx } from "../../providers/telnyx/index.js";
 import { createXai } from "../../providers/xai/index.js";
 import type { ResolvedModel, Voice } from "../../speech-provider.js";
 import { generateSpeech } from "./_save-audio.js";
@@ -140,6 +141,13 @@ const providers: ProviderTarget[] = [
     envKey: "SMALLEST_API_KEY",
     model: () => createSmallestAI()("lightning_v3.1_pro"),
     voice: process.env.SMALLEST_VOICE_ID ?? "kaitlyn",
+  },
+  {
+    name: "telnyx",
+    envKey: "TELNYX_API_KEY",
+    model: () => createTelnyx()("Ultra"),
+    voice:
+      process.env.TELNYX_VOICE_ID ?? "00967b2f-88a6-4a31-8153-110a92134b9f",
   },
   {
     name: "minimax",

@@ -11,6 +11,7 @@ import { MistralSpeechProvider } from "../providers/mistral/index.js";
 import { MurfSpeechProvider } from "../providers/murf/index.js";
 import { OpenAISpeechProvider } from "../providers/openai/index.js";
 import { ResembleSpeechProvider } from "../providers/resemble/index.js";
+import { TelnyxSpeechProvider } from "../providers/telnyx/index.js";
 import { hasFeature, type SpeechProvider } from "../speech-provider.js";
 
 const streamingProviders: SpeechProvider[] = [
@@ -25,6 +26,7 @@ const streamingProviders: SpeechProvider[] = [
   new MurfSpeechProvider({}),
   new MistralSpeechProvider({}),
   new GoogleSpeechProvider({}),
+  new TelnyxSpeechProvider({}),
 ];
 
 describe("ModelInfo streaming feature", () => {

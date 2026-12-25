@@ -57,6 +57,7 @@ import {
   createSpeechify,
   SPEECHIFY_PROVIDER_ID,
 } from "./providers/speechify/index.js";
+import { createTelnyx, TELNYX_PROVIDER_ID } from "./providers/telnyx/index.js";
 import { createXai, XAI_PROVIDER_ID } from "./providers/xai/index.js";
 import type { ResolvedModel } from "./speech-provider.js";
 
@@ -84,6 +85,7 @@ const PROVIDER_FACTORIES: Record<string, ProviderFactory> = {
   [RESEMBLE_PROVIDER_ID]: createResemble,
   [SMALLEST_AI_PROVIDER_ID]: createSmallestAI,
   [SPEECHIFY_PROVIDER_ID]: createSpeechify,
+  [TELNYX_PROVIDER_ID]: createTelnyx,
   [XAI_PROVIDER_ID]: createXai,
 };
 

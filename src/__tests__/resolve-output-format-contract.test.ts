@@ -16,6 +16,7 @@ import { OpenAISpeechProvider } from "../providers/openai/index.js";
 import { ResembleSpeechProvider } from "../providers/resemble/index.js";
 import { SmallestAISpeechProvider } from "../providers/smallest-ai/index.js";
 import { SpeechifySpeechProvider } from "../providers/speechify/index.js";
+import { TelnyxSpeechProvider } from "../providers/telnyx/index.js";
 import { XaiSpeechProvider } from "../providers/xai/index.js";
 import type { SpeechProvider } from "../speech-provider.js";
 
@@ -35,6 +36,7 @@ const providers: { name: string; provider: SpeechProvider }[] = [
   { name: "mistral", provider: new MistralSpeechProvider({ apiKey: "test" }) },
   { name: "minimax", provider: new MiniMaxSpeechProvider({ apiKey: "test" }) },
   { name: "xai", provider: new XaiSpeechProvider({ apiKey: "test" }) },
+  { name: "telnyx", provider: new TelnyxSpeechProvider({ apiKey: "test" }) },
   { name: "hume", provider: new HumeSpeechProvider({ apiKey: "test" }) },
   { name: "fal", provider: new FalSpeechProvider({ apiKey: "test" }) },
   {

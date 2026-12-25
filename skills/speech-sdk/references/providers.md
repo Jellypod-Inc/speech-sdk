@@ -23,6 +23,7 @@ SpeechSDK supports many upstream providers. `provider/model` strings (e.g. `"<pr
 | xAI          | `xai`          | `XAI_API_KEY`          |
 | Smallest AI  | `smallest-ai`  | `SMALLEST_API_KEY`     |
 | MiniMax      | `minimax`      | `MINIMAX_API_KEY`      |
+| Telnyx       | `telnyx`       | `TELNYX_API_KEY`       |
 | AssemblyAI   | `assemblyai`   | `ASSEMBLYAI_API_KEY`   |
 | Microsoft    | `microsoft`    | `AZURE_SPEECH_KEY` (+ `AZURE_SPEECH_REGION` unless `baseURL` is set) |
 
@@ -49,6 +50,7 @@ SpeechSDK supports many upstream providers. `provider/model` strings (e.g. `"<pr
 | Microsoft   | No             | No                    | No             | Via STT     | No          |
 | Smallest AI | No             | No                    | No             | Via STT     | No          |
 | MiniMax     | No             | No                    | No             | Via STT     | No          |
+| Telnyx      | Yes            | No                    | No             | Via STT     | No          |
 
 Capabilities are per-model — see each provider file in `providers/<name>.md` for which models within a provider support what.
 
