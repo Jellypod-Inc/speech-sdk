@@ -212,15 +212,20 @@ export class TelnyxSpeechProvider implements SpeechProvider<string, string> {
       this.supportedSampleRates(modelId),
       output.sampleRate
     );
+    const pcm = {
+      providerOptions: { response_format: "pcm", sampling_rate: rate },
+      expectedMediaType: `audio/pcm;rate=${rate}`,
+    };
     switch (output.format) {
       // Ultra rejects response_format=wav, so the SDK wraps the PCM itself.
       case "wav":
       case "pcm":
-        return {
-          providerOptions: { response_format: "pcm", sampling_rate: rate },
-          expectedMediaType: `audio/pcm;rate=${rate}`,
-        };
+        return pcm;
       case "mp3":
+        // The request has no bitrate field, so the SDK encodes a requested bitrate from PCM.
+        if (output.bitrate != null) {
+          return pcm;
+        }
         return {
           providerOptions: {
             response_format: "mp3",

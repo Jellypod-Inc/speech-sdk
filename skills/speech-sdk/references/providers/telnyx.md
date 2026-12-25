@@ -25,9 +25,9 @@ await generateSpeech({
 
 A voice is required. Telnyx voice ids have the form `Telnyx.<model>.<voice>`. Pass the last part, or the full id for the same model as returned by `GET https://api.telnyx.com/v2/text-to-speech/voices`.
 
-The model is the middle part of the id, so other Telnyx voice models (for example `telnyx/KokoroTTS` with voice `af_heart`) also synthesize. Only `Ultra` has `output` conversion, conversation stitching and chunking set up.
+The model is the middle part of the id, so other Telnyx voice models (for example `telnyx/KokoroTTS` with voice `af_heart`) also synthesize. Only `Ultra` has `output` conversion and conversation stitching set up. Long text is not split automatically: pass `maxInputChars` to chunk it. The stitched audio is WAV unless you pass `output`.
 
-Audio is MP3 unless you pass `output`.
+Audio is MP3 unless you pass `output`. Telnyx has no MP3 bitrate setting, so with `output.bitrate` the SDK requests PCM and encodes the MP3 itself.
 
 ## Provider Options
 

@@ -177,6 +177,20 @@ describe("TelnyxSpeechProvider", () => {
     ).toEqual({ response_format: "mp3", sampling_rate: 44_100 });
   });
 
+  it("asks for PCM when an mp3 bitrate is set, so the SDK can encode it", () => {
+    const provider = new TelnyxSpeechProvider({});
+    expect(
+      provider.resolveOutputFormat("Ultra", {
+        format: "mp3",
+        bitrate: 64,
+        sampleRate: 24_000,
+      })
+    ).toEqual({
+      providerOptions: { response_format: "pcm", sampling_rate: 24_000 },
+      expectedMediaType: "audio/pcm;rate=24000",
+    });
+  });
+
   it("stitches at the highest rate by default", () => {
     const provider = new TelnyxSpeechProvider({});
     expect(provider.getStitchOptions("Ultra")).toEqual({
